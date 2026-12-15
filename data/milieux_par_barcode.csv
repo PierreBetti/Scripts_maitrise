@@ -1,0 +1,153 @@
+﻿ronde,barcode,identifiant_pipeline,saison,aquifere,milieu,ID_UQAM
+V1,barcode03,barcode03_V1,hiver,Rigaud,Nutritif,"N, R, R1, E4"
+V1,barcode05,barcode05_V1,hiver,Rigaud,Nutritif,"N, R, R2, E3"
+V1,barcode13,barcode13_V1,ete,Rigaud,Nutritif,NU-R-1.1
+V1,barcode10,barcode10_V1,ete,Rigaud,Nutritif,NU-R-1.2
+V1,barcode15,barcode15_V1,ete,Rigaud,Nutritif,NU-R-2.2
+V1,barcode16,barcode16_V1,ete,Rigaud,Nutritif,NU-R-2.3
+V1,barcode14,barcode14_V1,ete,Rigaud,Nutritif,NU-R-3.1
+V1,barcode11,barcode11_V1,ete,Rigaud,Nutritif,NU-R-3.2
+V1,barcode12,barcode12_V1,ete,Rigaud,Nutritif,NU-R-3.5
+V1,barcode17,barcode17_V1,ete,Rigaud,R2A,R2A-R-1.2
+V1,barcode32,barcode32_V1,ete,Rigaud,R2A,R2A-R-1.3
+V1,barcode29,barcode29_V1,ete,Rigaud,R2A,R2A-R-1.4
+V1,barcode26,barcode26_V1,ete,Rigaud,R2A,R2A-R-2.1
+V1,barcode31,barcode31_V1,ete,Rigaud,R2A,R2A-R-2.5
+V1,barcode30,barcode30_V1,ete,Rigaud,R2A,R2A-R-3.1
+V1,barcode28,barcode28_V1,ete,Rigaud,R2A,R2A-R-3.3
+V1,barcode27,barcode27_V1,ete,Rigaud,R2A,R2A-R-3.4
+V1,barcode33,barcode33_V1,ete,Rigaud,R2A,"R2A, R, R1, E3"
+V1,barcode41,barcode41_V1,hiver,Rigaud,R2A,"R2A, R, R1, E4"
+V1,barcode42,barcode42_V1,hiver,Rigaud,R2A,"R2A, R, R1, E5"
+V1,barcode43,barcode43_V1,hiver,Rigaud,R2A,"R2A, R, R2, E3"
+V1,barcode44,barcode44_V1,hiver,Rigaud,R2A,"R2A, R, R2, E5"
+V1,barcode46,barcode46_V1,hiver,Rigaud,R2A,"R2A, R, R3, E5"
+V1,barcode94,barcode94_V1,hiver,Rigaud,Sang,"S, R, R1, E3"
+V1,barcode93,barcode93_V1,hiver,Rigaud,Sang,"S, R, R3, E3"
+V1,barcode95,barcode95_V1,hiver,Rigaud,Sang,"S, R, R3, E5"
+V1,barcode58,barcode58_V1,hiver,Rigaud,Sang,SA-R-1.2
+V1,barcode57,barcode57_V1,hiver,Rigaud,Sang,SA-R-1.3
+V1,barcode61,barcode61_V1,ete,Rigaud,Sang,SA-R-2.1
+V1,barcode64,barcode64_V1,ete,Rigaud,Sang,SA-R-2.2
+V1,barcode69,barcode69_V1,ete,Rigaud,Sang,SA-R-3.2
+V1,barcode66,barcode66_V1,ete,Rigaud,Sang,SA-R-3.4
+V1,barcode67,barcode67_V1,ete,Rigaud,Sang,SA-R-3.5
+V1,barcode76,barcode76_V1,ete,Rigaud,Trypticase soya,TS-R-1.1
+V1,barcode74,barcode74_V1,ete,Rigaud,Trypticase soya,TS-R-1.2
+V1,barcode79,barcode79_V1,ete,Rigaud,Trypticase soya,TS-R-1.3
+V1,barcode78,barcode78_V1,ete,Rigaud,Trypticase soya,TS-R-2.4
+V1,barcode25,barcode25_V1,ete,Rigaud,Trypticase soya,TS-R-2.5
+V1,barcode34,barcode34_V1,ete,Rigaud,Trypticase soya,TS-R-3.3
+V1,barcode35,barcode35_V1,ete,Rigaud,Trypticase soya,TS-R-3.5
+V1,barcode56,barcode56_V1,hiver,Rigaud,Trypticase soya,"TS, R, R1, E3"
+V1,barcode52,barcode52_V1,hiver,Rigaud,Trypticase soya,"TS, R, R1, E4"
+V1,barcode08,barcode08_V1,hiver,Saint-Lazare,Nutritif,"N, R, R2, E4"
+V1,barcode01,barcode01_V1,hiver,Saint-Lazare,Nutritif,"N, SL, R1, E5"
+V1,barcode02,barcode02_V1,hiver,Saint-Lazare,Nutritif,"N, SL, R2, E3"
+V1,barcode06,barcode06_V1,hiver,Saint-Lazare,Nutritif,"N, SL, R2, E4"
+V1,barcode04,barcode04_V1,hiver,Saint-Lazare,Nutritif,"N, SL, R3, E3"
+V1,barcode07,barcode07_V1,hiver,Saint-Lazare,Nutritif,"N, SL, R3, E4"
+V1,barcode09,barcode09_V1,hiver,Saint-Lazare,Nutritif,"N, SL, R3, E5"
+V1,barcode23,barcode23_V1,ete,Saint-Lazare,Nutritif,NU-SL-1.3
+V1,barcode21,barcode21_V1,ete,Saint-Lazare,Nutritif,NU-SL-1.4
+V1,barcode19,barcode19_V1,ete,Saint-Lazare,Nutritif,NU-SL-1.5
+V1,barcode20,barcode20_V1,ete,Saint-Lazare,Nutritif,NU-SL-2.1
+V1,barcode22,barcode22_V1,ete,Saint-Lazare,Nutritif,NU-SL-2.2
+V1,barcode24,barcode24_V1,ete,Saint-Lazare,Nutritif,NU-SL-3.4
+V1,barcode18,barcode18_V1,ete,Saint-Lazare,Nutritif,NU-SL-3.5
+V1,barcode82,barcode82_V1,ete,Saint-Lazare,R2A,R2A-SL-1.2
+V1,barcode84,barcode84_V1,ete,Saint-Lazare,R2A,R2A-SL-1.3
+V1,barcode85,barcode85_V1,ete,Saint-Lazare,R2A,R2A-SL-2.2
+V1,barcode88,barcode88_V1,ete,Saint-Lazare,R2A,R2A-SL-2.4
+V1,barcode81,barcode81_V1,ete,Saint-Lazare,R2A,R2A-SL-2.5
+V1,barcode87,barcode87_V1,ete,Saint-Lazare,R2A,R2A-SL-3.1
+V1,barcode83,barcode83_V1,ete,Saint-Lazare,R2A,R2A-SL-3.3
+V1,barcode86,barcode86_V1,ete,Saint-Lazare,R2A,R2A-SL-3.4
+V1,barcode48,barcode48_V1,hiver,Saint-Lazare,R2A,"R2A, SL, R1, E3"
+V1,barcode47,barcode47_V1,hiver,Saint-Lazare,R2A,"R2A, SL, R1, E4"
+V1,barcode45,barcode45_V1,hiver,Saint-Lazare,R2A,"R2A, SL, R1, E5"
+V1,barcode50,barcode50_V1,hiver,Saint-Lazare,R2A,"R2A, SL, R2, E3"
+V1,barcode54,barcode54_V1,hiver,Saint-Lazare,R2A,"R2A, SL, R2, E4"
+V1,barcode53,barcode53_V1,hiver,Saint-Lazare,R2A,"R2A, SL, R3, E4"
+V1,barcode49,barcode49_V1,hiver,Saint-Lazare,R2A,"R2A, SL, R3, E5"
+V1,barcode91,barcode91_V1,hiver,Saint-Lazare,Sang,"S, SL, R1, E3"
+V1,barcode92,barcode92_V1,hiver,Saint-Lazare,Sang,"S, SL, R1, E4"
+V1,barcode96,barcode96_V1,hiver,Saint-Lazare,Sang,"S, SL, R2, E3"
+V1,barcode89,barcode89_V1,hiver,Saint-Lazare,Sang,"S, SL, R2, E4"
+V1,barcode90,barcode90_V1,hiver,Saint-Lazare,Sang,"S, SL, R3, E5"
+V1,barcode68,barcode68_V1,ete,Saint-Lazare,Sang,SA-SL-1.1
+V1,barcode72,barcode72_V1,ete,Saint-Lazare,Sang,SA-SL-1.2
+V1,barcode70,barcode70_V1,ete,Saint-Lazare,Sang,SA-SL-1.3
+V1,barcode71,barcode71_V1,ete,Saint-Lazare,Sang,SA-SL-2.1
+V1,barcode65,barcode65_V1,ete,Saint-Lazare,Sang,SA-SL-2.3
+V1,barcode77,barcode77_V1,ete,Saint-Lazare,Sang,SA-SL-2.5
+V1,barcode80,barcode80_V1,ete,Saint-Lazare,Sang,SA-SL-3.1
+V1,barcode73,barcode73_V1,ete,Saint-Lazare,Sang,SA-SL-3.2
+V1,barcode75,barcode75_V1,ete,Saint-Lazare,Sang,SA-SL-3.4
+V1,barcode36,barcode36_V1,ete,Saint-Lazare,Trypticase soya,TS-SL-1.3
+V1,barcode40,barcode40_V1,ete,Saint-Lazare,Trypticase soya,TS-SL-2.1
+V1,barcode38,barcode38_V1,ete,Saint-Lazare,Trypticase soya,TS-SL-2.2
+V1,barcode37,barcode37_V1,ete,Saint-Lazare,Trypticase soya,TS-SL-3.1
+V1,barcode39,barcode39_V1,ete,Saint-Lazare,Trypticase soya,TS-SL-3.3
+V1,barcode51,barcode51_V1,ete,Saint-Lazare,Trypticase soya,TS-SL-3.4
+V1,barcode55,barcode55_V1,hiver,Saint-Lazare,Trypticase soya,"TS, SL, R1, E3"
+V1,barcode62,barcode62_V1,ete,Saint-Lazare,Trypticase soya,"TS, SL, R1, E5"
+V1,barcode60,barcode60_V1,hiver,Saint-Lazare,Trypticase soya,"TS, SL, R2, E4"
+V1,barcode63,barcode63_V1,ete,Saint-Lazare,Trypticase soya,"TS, SL, R2, E5"
+V1,barcode59,barcode59_V1,hiver,Saint-Lazare,Trypticase soya,"TS, SL, R3, E3"
+V2,barcode01,barcode01_V2,hiver,Rigaud,Nutritif,"N, R, R1, E3"
+V2,barcode02,barcode02_V2,hiver,Rigaud,Nutritif,"N, R, R1, E4"
+V2,barcode03,barcode03_V2,hiver,Rigaud,Nutritif,"N, R, R1, E5"
+V2,barcode04,barcode04_V2,hiver,Rigaud,Nutritif,"N, R, R2, E3"
+V2,barcode05,barcode05_V2,hiver,Rigaud,Nutritif,"N, R, R2, E5"
+V2,barcode06,barcode06_V2,hiver,Rigaud,Nutritif,"N, R, R3, E3"
+V2,barcode07,barcode07_V2,hiver,Rigaud,Nutritif,"N, R, R3, E4"
+V2,barcode08,barcode08_V2,hiver,Rigaud,Nutritif,"N, R, R3, E5"
+V2,barcode18,barcode18_V2,hiver,Rigaud,R2A,"R2A, R, R1, E3"
+V2,barcode19,barcode19_V2,hiver,Rigaud,R2A,"R2A, R, R1, E4"
+V2,barcode20,barcode20_V2,hiver,Rigaud,R2A,"R2A, R, R1, E5"
+V2,barcode22,barcode22_V2,hiver,Rigaud,R2A,"R2A, R, R2, E4"
+V2,barcode23,barcode23_V2,hiver,Rigaud,R2A,"R2A, R, R2, E5"
+V2,barcode24,barcode24_V2,hiver,Rigaud,R2A,"R2A, R, R3, E3"
+V2,barcode25,barcode25_V2,hiver,Rigaud,R2A,"R2A, R, R3, E4"
+V2,barcode26,barcode26_V2,hiver,Rigaud,R2A,"R2A, R, R3, E5"
+V2,barcode35,barcode35_V2,hiver,Rigaud,Sang,"S, R, R1, E3"
+V2,barcode36,barcode36_V2,hiver,Rigaud,Sang,"S, R, R1, E5"
+V2,barcode37,barcode37_V2,hiver,Rigaud,Sang,"S, R, R3, E5"
+V2,barcode45,barcode45_V2,hiver,Rigaud,Trypticase soya,"TS, R, R1, E5"
+V2,barcode46,barcode46_V2,hiver,Rigaud,Trypticase soya,"TS, R, R2, E3"
+V2,barcode47,barcode47_V2,hiver,Rigaud,Trypticase soya,"TS, R, R2, E4"
+V2,barcode48,barcode48_V2,hiver,Rigaud,Trypticase soya,"TS, R, R2, E5"
+V2,barcode49,barcode49_V2,hiver,Rigaud,Trypticase soya,"TS, R, R3, E3"
+V2,barcode50,barcode50_V2,hiver,Rigaud,Trypticase soya,"TS, R, R3, E4"
+V2,barcode51,barcode51_V2,hiver,Rigaud,Trypticase soya,"TS, R, R3, E5"
+V2,barcode09,barcode09_V2,hiver,Saint-Lazare,Nutritif,"N, SL, R1, E3"
+V2,barcode10,barcode10_V2,hiver,Saint-Lazare,Nutritif,"N, SL, R1, E4"
+V2,barcode11,barcode11_V2,hiver,Saint-Lazare,Nutritif,"N, SL, R1, E5"
+V2,barcode12,barcode12_V2,hiver,Saint-Lazare,Nutritif,"N, SL, R2, E3"
+V2,barcode13,barcode13_V2,hiver,Saint-Lazare,Nutritif,"N, SL, R2, E4"
+V2,barcode14,barcode14_V2,hiver,Saint-Lazare,Nutritif,"N, SL, R2, E5"
+V2,barcode15,barcode15_V2,hiver,Saint-Lazare,Nutritif,"N, SL, R3, E3"
+V2,barcode16,barcode16_V2,hiver,Saint-Lazare,Nutritif,"N, SL, R3, E4"
+V2,barcode17,barcode17_V2,hiver,Saint-Lazare,Nutritif,"N, SL, R3, E5"
+V2,barcode27,barcode27_V2,hiver,Saint-Lazare,R2A,"R2A, SL, R1, E3"
+V2,barcode28,barcode28_V2,hiver,Saint-Lazare,R2A,"R2A, SL, R1, E3 (rouge)"
+V2,barcode29,barcode29_V2,hiver,Saint-Lazare,R2A,"R2A, SL, R1, E4"
+V2,barcode30,barcode30_V2,hiver,Saint-Lazare,R2A,"R2A, SL, R1, E5"
+V2,barcode31,barcode31_V2,hiver,Saint-Lazare,R2A,"R2A, SL, R2, E3"
+V2,barcode32,barcode32_V2,hiver,Saint-Lazare,R2A,"R2A, SL, R2, E4"
+V2,barcode33,barcode33_V2,hiver,Saint-Lazare,R2A,"R2A, SL, R2, E5"
+V2,barcode34,barcode34_V2,hiver,Saint-Lazare,R2A,"R2A, SL, R3, E3"
+V2,barcode38,barcode38_V2,hiver,Saint-Lazare,Sang,"S, SL, R1, E5"
+V2,barcode39,barcode39_V2,hiver,Saint-Lazare,Sang,"S, SL, R2, E3"
+V2,barcode40,barcode40_V2,hiver,Saint-Lazare,Sang,"S, SL, R2, E4"
+V2,barcode41,barcode41_V2,hiver,Saint-Lazare,Sang,"S, SL, R2, E5"
+V2,barcode42,barcode42_V2,hiver,Saint-Lazare,Sang,"S, SL, R3, E3"
+V2,barcode43,barcode43_V2,hiver,Saint-Lazare,Sang,"S, SL, R3, E4"
+V2,barcode44,barcode44_V2,hiver,Saint-Lazare,Sang,"S, SL, R3, E5"
+V2,barcode52,barcode52_V2,hiver,Saint-Lazare,Trypticase soya,"TS, SL, R1, E4"
+V2,barcode53,barcode53_V2,hiver,Saint-Lazare,Trypticase soya,"TS, SL, R1, E5"
+V2,barcode54,barcode54_V2,hiver,Saint-Lazare,Trypticase soya,"TS, SL, R2, E3"
+V2,barcode55,barcode55_V2,hiver,Saint-Lazare,Trypticase soya,"TS, SL, R3, E3"
+V2,barcode56,barcode56_V2,hiver,Saint-Lazare,Trypticase soya,"TS, SL, R3, E4"
+V2,barcode57,barcode57_V2,hiver,Saint-Lazare,Trypticase soya,"TS, SL, R3, E5"

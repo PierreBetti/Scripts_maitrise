@@ -1,0 +1,151 @@
+---
+title: "dada2 seq mitacs"
+author: "Pierre Betti"
+date: "2025-03-12"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+# ----------- Load libraries -----------
+library(vegan)
+library(phyloseq)
+library(ggplot2)
+library(tidyverse)
+library(ggpubr)
+library(glue)
+
+# ----------- Define path -----------
+path = "~/project/domain/int_data"
+
+asv = read.table(file = glue("{path}/raw_asv.csv"), sep=",", row.names=1, header=TRUE, check.names=FALSE) 
+taxa = read.table(file = glue("{path}/raw_taxa.csv"), sep=",", row.names=1, header=TRUE) 
+meta = read.table(file = glue("{path}/raw_meta.csv"), sep=",", row.names=1, header=TRUE) 
+tree = ape::read.tree( file = glue("{path}/raw_tree.tree"))
+
+# ----------- Merge into phyloseq object -----------
+ps=phyloseq(otu_table(asv, taxa_are_rows=TRUE), tax_table(as.matrix(taxa)), sample_data(meta), phy_tree(tree))
+
+# ----------- Remove low abundant taxa -----------
+# Set threshold
+minTotRelAbun = 5e-5
+# Get total sum for each taxa
+x = taxa_sums(ps)
+# Identify taxa with a total sum greater than the defined threshold
+keepTaxa = (x / sum(x)) > minTotRelAbun
+# Filter out from the phyloseq object any taxa not identified in the keepTaxa object
+prunedSet = prune_taxa(keepTaxa, ps)
+# View how many taxa were removed by sample 
+loss_taxa=data.frame(sample_sums(prunedSet), sample_sums(ps), (sample_sums(prunedSet)-sample_sums(ps)))
+
+# ----------- Create function -----------
+ggrare = function(physeq_object, step = 10, label = NULL, color = NULL, plot = TRUE, parallel = FALSE, se = TRUE) {
+  x = methods::as(phyloseq::otu_table(physeq_object), "matrix")
+  if (phyloseq::taxa_are_rows(physeq_object)) { x <- t(x) }
+  ## This script is adapted from vegan `rarecurve` function
+  tot <- rowSums(x)
+  S <- rowSums(x > 0)
+  nr <- nrow(x)
+  rarefun <- function(i) {
+    cat(paste("rarefying sample", rownames(x)[i]), sep = "\n")
+    n <- seq(1, tot[i], by = step)
+    if (n[length(n)] != tot[i]) {
+      n <- c(n, tot[i])
+    }
+    y <- vegan::rarefy(x[i, ,drop = FALSE], n, se = se)
+    if (nrow(y) != 1) {
+      rownames(y) <- c(".S", ".se")
+      return(data.frame(t(y), Size = n, Sample = rownames(x)[i]))
+    } else {
+      return(data.frame(.S = y[1, ], Size = n, Sample = rownames(x)[i]))
+    }
+  }
+  if (parallel) {
+    out <- parallel::mclapply(seq_len(nr), rarefun, mc.preschedule = FALSE)
+  } else {
+    out <- lapply(seq_len(nr), rarefun)
+  }
+  df <- do.call(rbind, out)
+  # Get sample data
+  if (!is.null(phyloseq::sample_data(physeq_object, FALSE))) {
+    sdf <- methods::as(phyloseq::sample_data(physeq_object), "data.frame")
+    sdf$Sample <- rownames(sdf)
+    data <- merge(df, sdf, by = "Sample")
+    labels <- data.frame(x = tot, y = S, Sample = rownames(x))
+    labels <- merge(labels, sdf, by = "Sample")
+  }
+  # Add, any custom-supplied plot-mapped variables
+  if ( length(color) > 1 ) {
+    data$color <- color
+    names(data)[names(data) == "color"] <- deparse(substitute(color))
+    color <- deparse(substitute(color))
+  }
+  if ( length(label) > 1 ) {
+    labels$label <- label
+    names(labels)[names(labels) == "label"] <- deparse(substitute(label))
+    label <- deparse(substitute(label))
+  }
+  p <- ggplot2::ggplot(data = data,
+                       ggplot2::aes_string(x = "Size",
+                                           y = ".S",
+                                           group = "Sample",
+                                           color = color))
+  p <- p + ggplot2::labs(x = "Number of sequence reads", y = "ASV richness")
+  if (!is.null(label)) {
+    p <- p + ggplot2::geom_text(data = labels,
+                                ggplot2::aes_string(x = "x",
+                                                    y = "y",
+                                                    label = label,
+                                                    color = color),
+                                size = 4, hjust = 0, show.legend=FALSE)
+  }
+  p <- p + ggplot2::geom_line()
+  if (se) { ## add standard error if available
+    p <- p +
+      ggplot2::geom_ribbon(ggplot2::aes_string(ymin = ".S - .se",
+                                               ymax = ".S + .se",
+                                               color = NULL,
+                                               fill = color),
+                           alpha = 0.2)
+  }
+  if (plot) {
+    plot(p)
+  }
+  invisible(p)
+}
+
+# ----------- Plot rarefaction curves -----------
+p = ggrare(prunedSet, step = 20, color = "characteristic", label = "Sample", se = FALSE) 
+```
+OPTION 1 : rarefy to the lowest sequence number greater than 1000
+```{r}
+# Get dataframe of sequences per sample
+sample_size = as.data.frame(sample_sums(prunedSet))
+# Filter for the lowest number above 1000 
+rare_value = sample_size[which.max((sample_size[,1] >= 1000)/sample_size[,1]),]
+# Rarefy to value identified as rare_value
+ps_rare=rarefy_even_depth(prunedSet, rare_value, rngseed = 112, replace = FALSE, trimOTUs = TRUE, verbose = TRUE) 
+# Confirm rarefaction as a sanity check 
+sample_sums(ps_rare)
+```
+OPTION 2 : Use the information from the graph to determine an optimal threshold 
+```{r}
+# Define value for rarefying
+rare_value=1019 
+# Rarefy to value identified as rare_value
+ps_rare=rarefy_even_depth(prunedSet, rare_value, rngseed = 112, replace = FALSE, trimOTUs = TRUE, verbose = TRUE) 
+# Confirm rarefaction as a sanity check 
+sample_sums(ps_rare)
+``` 
+
+Save rarefied table
+```{r}
+write.csv(as.data.frame(as(tax_table(ps_rare), "matrix")), file = glue("{path}/rarefied_taxa.csv"))
+write.csv(as.data.frame(as(otu_table(ps_rare), "matrix")),file = glue("{path}/rarefied_asv.csv"))
+write.csv(as.data.frame(as(sample_data(ps_rare), "matrix")), file = glue("{path}/rarefied_meta.csv"))
+tree.raw = phy_tree(ps_rare)
+ape::write.tree(tree.raw , file = glue("{path}/rarefied_tree.tree"))
+``` 

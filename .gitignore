@@ -1,0 +1,8 @@
+.DS_Store
+._*
+.Rhistory
+.RData
+.Rproj.user/
+03_analyses_memoire/out/
+03_analyses_memoire/cache/
+03_analyses_memoire/logs/

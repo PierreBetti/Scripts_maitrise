@@ -1,0 +1,137 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2865
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c1680\c19835\c100000;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww19100\viewh18560\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 ---\
+title: "GrowthRate"\
+output: html_document\
+date: "2025-08-19"\
+---\
+\
+6 conditions : \
+1. t\'e9moin n\'e9gatif\
+2. t\'e9moin avec Cl\
+3. Yttrium - 12.5\
+4. Yttrium - 50\
+5. Yttrium - 100\
+6. Yttrium - 200\
+\
+5 r\'e9plicats par conditions : \
+1. a\
+2. b\
+3. c\
+4. d\
+5. e\
+\
+Deux infos pour chaque courbe: \
+1. Taux de croissance (mumax)\
+2. Temps de la phase de latence (lag)\
+\
+\
+\
+\
+```\{r\}\
+\cf2 library(growthrates)\
+library(reshape2)\
+library(stringr)\
+library(ggplot2)\
+library(dplyr)\cf0 \
+\
+############################################## Formating data ########################################################\
+\
+Convert excel to csv, then replace ; with ,\
+\
+\cf2 # Load file \
+df_raw = read.csv("~/growth_rate/P_Mandelii_courbe croiss.csv", check.names = FALSE)\
+# Not a fan of column names with spaces in them -> Renaming "Temps ecoule" to "time" \
+names(df_raw)[1] <- "time"\
+# Melt the dataframe to tidy format \
+df_melt = melt(df_raw, id = c("time"))\
+# Remove rows with missing values \
+df_final = na.omit(df_melt)\
+\
+\cf3 ############################################## Estimation of growth rates ##############################################\
+\
+###### Using Linear Method and for loop ######\cf2 \
+\
+list_res = list()\
+i = 0\
+\
+for(each_sample in unique(df_final$variable))\{\
+  i = i + 1\
+  df_sub = subset(df_final, variable == each_sample)\
+  fit = fit_easylinear(df_sub$time, df_sub$value)\
+  df_plot = obs(fit)\
+  plot_custom = ggplot(df_plot, aes(x = time, y = y)) + \
+    geom_point()\cf0 \
+  \
+ \cf2  \
+  # Extract the exponential growth parameters (mumax and lag)\
+  df_res = as.data.frame(t(coef(fit)))\
+  df_res$SampleID = each_sample\
+  list_res[[i]] = df_res\
+\}\cf0 \
+\
+###### Combine the results #######\
+\
+\cf2 df_all_results = do.call(rbind, list_res)\cf0 \
+\
+############################################## Evaluate results with Dplyr ########################################################\
+\
+### Create new colum to keep the original names of the sample ###\
+df_all_results$idcopy = df_all_results$SampleID\
+\
+### Add a column for the condition ### \
+df_all_results$Condition = ifelse(grepl("T-", df_all_results$SampleID), "Temoin", "Yttrium")\
+df_all_results$Condition = ifelse(grepl("cl", df_all_results$SampleID), "Cl", df_all_results$Condition)\
+\
+### Modify the values in the idcopy columns in order to split the information into the following : "Replicate" and "Concentration" \
+df_all_results$idcopy = gsub("T-", "0", df_all_results$idcopy)\
+df_all_results$idcopy = gsub("Tcl", "0", df_all_results$idcopy)\
+df_all_results$idcopy = gsub(",", ".", df_all_results$idcopy)\
+df_all_results$Concentration = gsub("[aA-zZ]+", "", df_all_results$idcopy)\
+df_all_results$Replicate = (str_extract(df_all_results$idcopy, "[aA-zZ]+"))\
+\
+df_summary = df_all_results %>%\
+  group_by(Condition, Concentration) %>%\
+  summarise(average_max_growth = mean(mumax),\
+            sd_max_growth = sd(mumax),\
+            min_max_growth = min(mumax), \
+            max_max_growth = max(mumax),\
+            average_lag = mean(lag), \
+            sd_lag = sd(lag),\
+            min_lag = min(lag),\
+            max_lag = max(lag))\
+\
+df_all_results$Concentration = factor(df_all_results$Concentration, levels = c("0","12.5", "50", "100","200"))\
+\
+plot_geom = ggplot(df_all_results, aes(x = Concentration, y = mumax)) + \
+  geom_jitter(position=position_jitter(0.1), size = 3) + \
+  stat_summary(fun = median, geom = "crossbar", width = 0.6, color = "black") + \
+  labs(y = "Maximum growth rate") + \
+  theme_bw() + \
+  facet_grid(~ Condition, scales = "free")\
+``` \
+\
+\
+\
+\
+\
+\
+\
+\
+```\{r\}\
+############################################## Dose Respone Curves ########################################################\
+\
+df_yttrium = subset(many_spline_res, Condition == "Yttrium")\
+\
+plot_spline_fits = df_yttrium %>%\
+  ggplot(aes(log(Concentration + 1), mumax)) + \
+  geom_point() +\
+  geom_smooth()\
+\
+``` \
+}

@@ -1,0 +1,190 @@
+---
+title: "Annexe : statistiques des 150 génomes et déréplication par ANI"
+author: "Pierre Betti"
+output:
+  html_document:
+    toc: true
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+if (!exists("DIR_DATA")) stop("Lancer d'abord master.R (ou R/00_setup.R).")
+```
+
+## Objectif
+
+Ce document présente, pour chacun des 150 génomes retenus, les statistiques
+d’assemblage (taille, nombre de contigs, N50, GC, complétude, contamination), la
+profondeur de séquençage, et le regroupement des génomes en souches et en espèces
+selon l’identité nucléotidique moyenne (ANI). Il répond aux demandes de
+l’évaluation sur les statistiques par génome, la profondeur de couverture des
+bins et la redondance des génomes entre échantillons.
+
+**Entrées** (dossier `data/`) :
+
+- `checkm2/quality_report_*.tsv` : rapports CheckM2 des quatre jeux de génomes ;
+- `genomes_sequences_profondeur.csv` : taille et profondeur de chaque génome ;
+- `genomes_paires_ANI_skani.csv` : ANI de toutes les paires de génomes.
+
+Les deux derniers fichiers sont produits une seule fois par
+`02_preparation_donnees/3_Genomes_ANI_profondeur.R` (section suivante), parce
+que ce calcul demande les assemblages complets et l’outil skani, qui ne font pas
+partie du dépôt.
+
+**Sorties** (dossier `out/tables/`) : `annexe_genomes.csv` et
+`annexe_paires_ANI.csv`.
+
+## 1. Préparation : séquences, profondeur et ANI
+
+Le script de préparation procède en quatre étapes.
+
+1. Il retient les génomes que CheckM2 juge complets à au moins 90 % et
+   contaminés à moins de 5 %.
+2. Il reconstitue la séquence de chaque génome. Un isolat pur correspond à
+   l’assemblage Flye complet. Un bin de consortium correspond aux contigs que
+   MetaBAT2 lui a attribués : ces contigs sont lus dans le bin original quand il
+   est disponible (`bins_serveur/`), sinon retrouvés dans l’assemblage Flye à
+   partir des noms de gènes de KofamScan (`barcode50.1.fa_contig_7_1568` désigne
+   un gène du contig `contig_7` dans le bin `barcode50.1`).
+3. Il calcule la profondeur moyenne de chaque génome, pondérée par la longueur
+   des contigs. La profondeur par contig vient de `jgi_summarize_bam_contig_depths`
+   (colonne `totalAvgDepth`) quand ce fichier existe, sinon de la couverture
+   estimée par Flye (`assembly_info.txt`, colonne `cov.`).
+4. Il calcule l’ANI de toutes les paires de génomes avec skani (Shaw et Yu, 2023),
+   commande `skani triangle -E`.
+
+```{r code-preparation, eval = FALSE, file = file.path(DIR_PROJET, "..", "02_preparation_donnees", "3_Genomes_ANI_profondeur.R")}
+```
+
+## 2. Statistiques par génome
+
+```{r genomes}
+SEUIL_COMPLETUDE    <- 90
+SEUIL_CONTAMINATION <- 5
+
+lire_checkm <- function(fichier, ronde, mode) {
+  d <- read.delim(file.path(DIR_DATA, "checkm2", fichier), check.names = FALSE)
+  d <- d[d$Completeness >= SEUIL_COMPLETUDE & d$Contamination < SEUIL_CONTAMINATION, ]
+  data.frame(id = paste(d$Name, ronde, sep = "_"), ronde = ronde, mode = mode,
+             completude = d$Completeness, contamination = d$Contamination,
+             taille_pb = d$Genome_Size, contigs = d$Total_Contigs,
+             n50_pb = d$Contig_N50, gc = d$GC_Content,
+             cds = d$Total_Coding_Sequences, stringsAsFactors = FALSE)
+}
+annexe_genomes <- rbind(
+  lire_checkm("quality_report_V1.tsv",            "V1", "pure"),
+  lire_checkm("quality_report_V1_consortium.tsv", "V1", "co"),
+  lire_checkm("quality_report_V2.tsv",            "V2", "pure"),
+  lire_checkm("quality_report_V2_consortium.tsv", "V2", "co"))
+stopifnot(nrow(annexe_genomes) == 150)
+
+seq_prof <- read.csv(file.path(DIR_DATA, "genomes_sequences_profondeur.csv"),
+                     stringsAsFactors = FALSE)
+annexe_genomes <- merge(annexe_genomes,
+                        seq_prof[, c("id", "source_sequence", "taille_reconstruite",
+                                     "source_profondeur", "profondeur_x")],
+                        by = "id", all.x = TRUE, sort = FALSE)
+table(annexe_genomes$ronde, annexe_genomes$mode)
+```
+
+La taille de chaque séquence reconstituée est comparée à celle que CheckM2 a
+mesurée sur le génome original. Un écart signale un contig du bin qui ne porte
+aucun gène annoté par KofamScan et qui manque donc à la reconstruction ; l’ANI de
+ce génome repose alors sur une séquence légèrement incomplète.
+
+```{r verification-tailles}
+ecart <- annexe_genomes$taille_reconstruite - annexe_genomes$taille_pb
+c(identiques = sum(ecart == 0, na.rm = TRUE),
+  differents = sum(ecart != 0, na.rm = TRUE),
+  sans_sequence = sum(is.na(ecart)))
+```
+
+Profondeur moyenne (x) selon le type de génome :
+
+```{r profondeur}
+tapply(annexe_genomes$profondeur_x, annexe_genomes$mode, summary)
+```
+
+## 3. Souches et espèces
+
+Deux génomes sont considérés comme la même souche quand leur ANI atteint
+99,9 % sur au moins la moitié de la longueur du plus petit des deux, et comme la
+même espèce à partir de 95 % d’ANI, seuil usuel de délimitation des espèces
+procaryotes (Jain et al., 2018). Les groupes sont les composantes connexes du
+réseau formé par ces paires : si A et B, puis B et C, dépassent le seuil, les
+trois génomes forment un même groupe.
+
+```{r ani}
+SEUIL_ANI_SOUCHE <- 99.9
+SEUIL_ANI_ESPECE <- 95
+SEUIL_FRACTION   <- 0.5
+
+annexe_paires_ANI <- read.csv(file.path(DIR_DATA, "genomes_paires_ANI_skani.csv"),
+                              stringsAsFactors = FALSE)
+annexe_paires_ANI$fraction_min <- pmin(annexe_paires_ANI$fraction_A,
+                                       annexe_paires_ANI$fraction_B)
+
+regrouper <- function(ids, a, b) {
+  parent <- setNames(ids, ids)
+  racine <- function(x) { while (parent[[x]] != x) x <- parent[[x]]; x }
+  for (k in seq_along(a)) {
+    ra <- racine(a[k]); rb <- racine(b[k])
+    if (ra != rb) parent[[ra]] <- rb
+  }
+  r <- vapply(ids, racine, character(1))
+  taille <- table(factor(r, levels = stringi::stri_sort(unique(r), locale = "en")))
+  setNames(match(r, names(sort(-taille))), ids)
+}
+
+avec_seq <- annexe_genomes$id[!is.na(annexe_genomes$taille_reconstruite)]
+p_souche <- subset(annexe_paires_ANI, ANI >= SEUIL_ANI_SOUCHE & fraction_min >= SEUIL_FRACTION)
+p_espece <- subset(annexe_paires_ANI, ANI >= SEUIL_ANI_ESPECE)
+annexe_genomes$souche <- NA_character_
+annexe_genomes$espece <- NA_character_
+i <- match(avec_seq, annexe_genomes$id)
+annexe_genomes$souche[i] <- sprintf("S%02d", regrouper(avec_seq, p_souche$genome_A, p_souche$genome_B)[avec_seq])
+annexe_genomes$espece[i] <- sprintf("E%02d", regrouper(avec_seq, p_espece$genome_A, p_espece$genome_B)[avec_seq])
+
+n_souche <- table(annexe_genomes$souche)
+c(souches = length(n_souche),
+  especes = length(unique(na.omit(annexe_genomes$espece))),
+  souches_repetees = sum(n_souche > 1),
+  genomes_dans_souches_repetees = sum(n_souche[n_souche > 1]))
+```
+
+Le seuil de 99,9 % ne coupe pas un continuum : entre les paires les plus proches
+sous ce seuil et celles qui le dépassent, aucune paire n’a d’ANI intermédiaire.
+
+```{r ecart-seuil}
+x <- annexe_paires_ANI$ANI[annexe_paires_ANI$fraction_min >= SEUIL_FRACTION]
+c(ANI_max_sous_seuil = max(x[x < SEUIL_ANI_SOUCHE]),
+  ANI_min_au_seuil   = min(x[x >= SEUIL_ANI_SOUCHE]))
+```
+
+Répartition des souches répétées entre rondes et types de génomes :
+
+```{r souches-repetees}
+rep_ids <- names(n_souche)[n_souche > 1]
+with(subset(annexe_genomes, souche %in% rep_ids),
+     table(souche, paste(ronde, mode)))
+```
+
+## 4. Export
+
+```{r export}
+annexe_genomes <- annexe_genomes[order(annexe_genomes$ronde, annexe_genomes$mode,
+                                       stringi::stri_rank(annexe_genomes$id, locale = "en")), ]
+write.csv(annexe_genomes, "annexe_genomes.csv", row.names = FALSE)
+write.csv(annexe_paires_ANI, "annexe_paires_ANI.csv", row.names = FALSE)
+```
+
+## Références
+
+Jain, C., Rodriguez-R, L. M., Phillippy, A. M., Konstantinidis, K. T. et Aluru, S.
+(2018). High throughput ANI analysis of 90K prokaryotic genomes reveals clear
+species boundaries. *Nature Communications, 9*(1), 5114.
+https://doi.org/10.1038/s41467-018-07641-9
+
+Shaw, J. et Yu, Y. W. (2023). Fast and robust metagenomic sequence comparison
+through sparse chaining with skani. *Nature Methods, 20*(11), 1661-1665.
+https://doi.org/10.1038/s41592-023-02018-3

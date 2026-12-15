@@ -1,0 +1,151 @@
+"id","ronde","mode","nom","barcode","source_sequence","taille_reconstruite","source_profondeur","profondeur_x"
+"barcode11.assembly_V1","V1","pure","barcode11.assembly","barcode11","assemblage Flye",3672881,"Flye assembly_info.txt",150
+"barcode12.assembly_V1","V1","pure","barcode12.assembly","barcode12","assemblage Flye",3566076,"Flye assembly_info.txt",260
+"barcode14.assembly_V1","V1","pure","barcode14.assembly","barcode14","assemblage Flye",6930548,"Flye assembly_info.txt",76
+"barcode17.assembly_V1","V1","pure","barcode17.assembly","barcode17","assemblage Flye",4672613,"Flye assembly_info.txt",287
+"barcode18.assembly_V1","V1","pure","barcode18.assembly","barcode18","assemblage Flye",4682188,"Flye assembly_info.txt",317.9
+"barcode20.assembly_V1","V1","pure","barcode20.assembly","barcode20","assemblage Flye",7586710,"Flye assembly_info.txt",37.4
+"barcode22.assembly_V1","V1","pure","barcode22.assembly","barcode22","assemblage Flye",5198545,"Flye assembly_info.txt",461.8
+"barcode24.assembly_V1","V1","pure","barcode24.assembly","barcode24","assemblage Flye",6930549,"Flye assembly_info.txt",58
+"barcode25.assembly_V1","V1","pure","barcode25.assembly","barcode25","assemblage Flye",7166816,"Flye assembly_info.txt",12.7
+"barcode49.assembly_V1","V1","pure","barcode49.assembly","barcode49","assemblage Flye",6118727,"Flye assembly_info.txt",59
+"barcode51.assembly_V1","V1","pure","barcode51.assembly","barcode51","assemblage Flye",6118720,"Flye assembly_info.txt",335
+"barcode52.assembly_V1","V1","pure","barcode52.assembly","barcode52","assemblage Flye",4577464,"Flye assembly_info.txt",101
+"barcode53.assembly_V1","V1","pure","barcode53.assembly","barcode53","assemblage Flye",6928371,"Flye assembly_info.txt",9.1
+"barcode54.assembly_V1","V1","pure","barcode54.assembly","barcode54","assemblage Flye",6947324,"Flye assembly_info.txt",20
+"barcode55.assembly_V1","V1","pure","barcode55.assembly","barcode55","assemblage Flye",4248432,"Flye assembly_info.txt",239
+"barcode56.assembly_V1","V1","pure","barcode56.assembly","barcode56","assemblage Flye",6105234,"Flye assembly_info.txt",150
+"barcode57.assembly_V1","V1","pure","barcode57.assembly","barcode57","assemblage Flye",3865791,"Flye assembly_info.txt",60
+"barcode59.assembly_V1","V1","pure","barcode59.assembly","barcode59","assemblage Flye",6553451,"Flye assembly_info.txt",28
+"barcode63.assembly_V1","V1","pure","barcode63.assembly","barcode63","assemblage Flye",5084186,"Flye assembly_info.txt",99
+"barcode71.assembly_V1","V1","pure","barcode71.assembly","barcode71","assemblage Flye",4296158,"Flye assembly_info.txt",127.5
+"barcode72.assembly_V1","V1","pure","barcode72.assembly","barcode72","assemblage Flye",7271621,"Flye assembly_info.txt",12.3
+"barcode83.assembly_V1","V1","pure","barcode83.assembly","barcode83","assemblage Flye",6659806,"Flye assembly_info.txt",55
+"barcode86.assembly_V1","V1","pure","barcode86.assembly","barcode86","assemblage Flye",6833189,NA,NA
+"barcode10.1_V1","V1","co","barcode10.1","barcode10","bin reconstruit (Flye + KofamScan)",6930543,"Flye assembly_info.txt",96
+"barcode10.2_V1","V1","co","barcode10.2","barcode10","bin reconstruit (Flye + KofamScan)",3629926,"Flye assembly_info.txt",46
+"barcode13.1_V1","V1","co","barcode13.1","barcode13","bin reconstruit (Flye + KofamScan)",6714382,"Flye assembly_info.txt",51
+"barcode13.2_V1","V1","co","barcode13.2","barcode13","bin reconstruit (Flye + KofamScan)",6865387,"Flye assembly_info.txt",21
+"barcode13.3_V1","V1","co","barcode13.3","barcode13","bin reconstruit (Flye + KofamScan)",3566121,"Flye assembly_info.txt",110
+"barcode15.2_V1","V1","co","barcode15.2","barcode15","bin reconstruit (Flye + KofamScan)",6930544,"Flye assembly_info.txt",57
+"barcode19.1_V1","V1","co","barcode19.1","barcode19","bin reconstruit (Flye + KofamScan)",6827546,"Flye assembly_info.txt",97
+"barcode19.2_V1","V1","co","barcode19.2","barcode19","bin reconstruit (Flye + KofamScan)",3793521,"Flye assembly_info.txt",28
+"barcode21.1_V1","V1","co","barcode21.1","barcode21","bin reconstruit (Flye + KofamScan)",6050030,"Flye assembly_info.txt",23
+"barcode21.3_V1","V1","co","barcode21.3","barcode21","bin reconstruit (Flye + KofamScan)",6778210,"Flye assembly_info.txt",14
+"barcode23.1_V1","V1","co","barcode23.1","barcode23","bin reconstruit (Flye + KofamScan)",3374950,"Flye assembly_info.txt",48
+"barcode23.2_V1","V1","co","barcode23.2","barcode23","bin reconstruit (Flye + KofamScan)",6331119,"Flye assembly_info.txt",23
+"barcode26.1_V1","V1","co","barcode26.1","barcode26","bin reconstruit (Flye + KofamScan)",3468989,"Flye assembly_info.txt",9
+"barcode26.2_V1","V1","co","barcode26.2","barcode26","bin reconstruit (Flye + KofamScan)",6875773,"Flye assembly_info.txt",18
+"barcode26.3_V1","V1","co","barcode26.3","barcode26","bin reconstruit (Flye + KofamScan)",6619025,"Flye assembly_info.txt",12
+"barcode27.1_V1","V1","co","barcode27.1","barcode27","bin reconstruit (Flye + KofamScan)",6930539,"Flye assembly_info.txt",24
+"barcode28.1_V1","V1","co","barcode28.1","barcode28","bin reconstruit (Flye + KofamScan)",6930558,"Flye assembly_info.txt",35
+"barcode29.1_V1","V1","co","barcode29.1","barcode29","bin reconstruit (Flye + KofamScan)",6902772,"Flye assembly_info.txt",9.1
+"barcode29.5_V1","V1","co","barcode29.5","barcode29","bin reconstruit (Flye + KofamScan)",6769759,"Flye assembly_info.txt",9.8
+"barcode30.1_V1","V1","co","barcode30.1","barcode30","bin reconstruit (Flye + KofamScan)",6930555,"Flye assembly_info.txt",48
+"barcode30.2_V1","V1","co","barcode30.2","barcode30","bin reconstruit (Flye + KofamScan)",3566356,"Flye assembly_info.txt",14
+"barcode31.1_V1","V1","co","barcode31.1","barcode31","bin reconstruit (Flye + KofamScan)",6930552,"Flye assembly_info.txt",27
+"barcode45.2_V1","V1","co","barcode45.2","barcode45","bin reconstruit (Flye + KofamScan)",3819618,"Flye assembly_info.txt",100
+"barcode46.3_V1","V1","co","barcode46.3","barcode46","bin reconstruit (Flye + KofamScan)",3575313,"Flye assembly_info.txt",11.1
+"barcode47.1_V1","V1","co","barcode47.1","barcode47","bin reconstruit (Flye + KofamScan)",6928732,"Flye assembly_info.txt",11.8
+"barcode47.2_V1","V1","co","barcode47.2","barcode47","bin reconstruit (Flye + KofamScan)",3566249,"Flye assembly_info.txt",8.8
+"barcode50.1_V1","V1","co","barcode50.1","barcode50","bin reconstruit (Flye + KofamScan)",6892108,"Flye assembly_info.txt",18
+"barcode50.2_V1","V1","co","barcode50.2","barcode50","bin reconstruit (Flye + KofamScan)",3789463,"Flye assembly_info.txt",9.2
+"barcode60.1_V1","V1","co","barcode60.1","barcode60","bin reconstruit (Flye + KofamScan)",6798841,"Flye assembly_info.txt",27.9
+"barcode66.2_V1","V1","co","barcode66.2","barcode66","bin reconstruit (Flye + KofamScan)",3566215,"Flye assembly_info.txt",27
+"barcode81.2_V1","V1","co","barcode81.2","barcode81","bin reconstruit (Flye + KofamScan)",6084108,"Flye assembly_info.txt",51.9
+"barcode81.3_V1","V1","co","barcode81.3","barcode81","bin reconstruit (Flye + KofamScan)",6901952,"Flye assembly_info.txt",13.1
+"barcode82.1_V1","V1","co","barcode82.1","barcode82","bin reconstruit (Flye + KofamScan)",6561068,"Flye assembly_info.txt",9.6
+"barcode82.5_V1","V1","co","barcode82.5","barcode82","bin reconstruit (Flye + KofamScan)",3793521,"Flye assembly_info.txt",13
+"barcode82.7_V1","V1","co","barcode82.7","barcode82","bin reconstruit (Flye + KofamScan)",6990284,"Flye assembly_info.txt",10
+"barcode84.9_V1","V1","co","barcode84.9","barcode84","bin reconstruit (Flye + KofamScan)",6859625,"Flye assembly_info.txt",9.7
+"barcode85.1_V1","V1","co","barcode85.1","barcode85","bin reconstruit (Flye + KofamScan)",3193835,"Flye assembly_info.txt",50
+"barcode85.3_V1","V1","co","barcode85.3","barcode85","bin reconstruit (Flye + KofamScan)",6821417,"Flye assembly_info.txt",13
+"barcode85.5_V1","V1","co","barcode85.5","barcode85","bin reconstruit (Flye + KofamScan)",6110913,"Flye assembly_info.txt",8.8
+"barcode87.1_V1","V1","co","barcode87.1","barcode87","bin MetaBAT2 (serveur)",7155765,"jgi_summarize_bam_contig_depths",23.8
+"barcode87.2_V1","V1","co","barcode87.2","barcode87","bin MetaBAT2 (serveur)",5422670,"jgi_summarize_bam_contig_depths",54.5
+"barcode88.1_V1","V1","co","barcode88.1","barcode88","bin MetaBAT2 (serveur)",3193851,"jgi_summarize_bam_contig_depths",28.5
+"barcode88.2_V1","V1","co","barcode88.2","barcode88","bin MetaBAT2 (serveur)",6157390,"jgi_summarize_bam_contig_depths",7.4
+"barcode02_V2","V2","pure","barcode02","barcode02","assemblage Flye",4615245,"Flye assembly_info.txt",41
+"barcode04_V2","V2","pure","barcode04","barcode04","assemblage Flye",7151812,"Flye assembly_info.txt",42
+"barcode05_V2","V2","pure","barcode05","barcode05","assemblage Flye",4375867,"Flye assembly_info.txt",9
+"barcode08_V2","V2","pure","barcode08","barcode08","assemblage Flye",4661402,"Flye assembly_info.txt",27.9
+"barcode12_V2","V2","pure","barcode12","barcode12","assemblage Flye",7189486,"Flye assembly_info.txt",6
+"barcode14_V2","V2","pure","barcode14","barcode14","assemblage Flye",2033874,"Flye assembly_info.txt",200
+"barcode16_V2","V2","pure","barcode16","barcode16","assemblage Flye",2033874,"Flye assembly_info.txt",103
+"barcode18_V2","V2","pure","barcode18","barcode18","assemblage Flye",4660558,"Flye assembly_info.txt",41.2
+"barcode31_V2","V2","pure","barcode31","barcode31","assemblage Flye",4411445,"Flye assembly_info.txt",177.2
+"barcode35_V2","V2","pure","barcode35","barcode35","assemblage Flye",3424604,"Flye assembly_info.txt",47.7
+"barcode38_V2","V2","pure","barcode38","barcode38","assemblage Flye",5203789,"Flye assembly_info.txt",209
+"barcode39_V2","V2","pure","barcode39","barcode39","assemblage Flye",2645140,"Flye assembly_info.txt",71
+"barcode40_V2","V2","pure","barcode40","barcode40","assemblage Flye",3409730,"Flye assembly_info.txt",96
+"barcode41_V2","V2","pure","barcode41","barcode41","assemblage Flye",3406875,"Flye assembly_info.txt",146.1
+"barcode44_V2","V2","pure","barcode44","barcode44","assemblage Flye",3375738,"Flye assembly_info.txt",403.3
+"barcode48_V2","V2","pure","barcode48","barcode48","assemblage Flye",2455841,"Flye assembly_info.txt",157
+"barcode50_V2","V2","pure","barcode50","barcode50","assemblage Flye",6841782,"Flye assembly_info.txt",32.9
+"barcode56_V2","V2","pure","barcode56","barcode56","assemblage Flye",5659593,"Flye assembly_info.txt",48.4
+"barcode57_V2","V2","pure","barcode57","barcode57","assemblage Flye",3439390,"Flye assembly_info.txt",141.6
+"barcode01.2_V2","V2","co","barcode01.2","barcode01","bin reconstruit (Flye + KofamScan)",5328730,"Flye assembly_info.txt",5.8
+"barcode01.5_V2","V2","co","barcode01.5","barcode01","bin reconstruit (Flye + KofamScan)",3420939,"Flye assembly_info.txt",11.9
+"barcode03.1_V2","V2","co","barcode03.1","barcode03","bin reconstruit (Flye + KofamScan)",3419246,"Flye assembly_info.txt",77
+"barcode03.2_V2","V2","co","barcode03.2","barcode03","bin reconstruit (Flye + KofamScan)",4337556,"Flye assembly_info.txt",9
+"barcode03.6_V2","V2","co","barcode03.6","barcode03","bin reconstruit (Flye + KofamScan)",3491390,"Flye assembly_info.txt",35.1
+"barcode06.2_V2","V2","co","barcode06.2","barcode06","bin reconstruit (Flye + KofamScan)",3419260,"Flye assembly_info.txt",43
+"barcode06.3_V2","V2","co","barcode06.3","barcode06","bin reconstruit (Flye + KofamScan)",4691150,"Flye assembly_info.txt",13.1
+"barcode06.4_V2","V2","co","barcode06.4","barcode06","bin reconstruit (Flye + KofamScan)",3658181,"Flye assembly_info.txt",8.2
+"barcode06.8_V2","V2","co","barcode06.8","barcode06","bin reconstruit (Flye + KofamScan)",4598580,"Flye assembly_info.txt",11.6
+"barcode07.1_V2","V2","co","barcode07.1","barcode07","bin reconstruit (Flye + KofamScan)",6819359,"Flye assembly_info.txt",18
+"barcode09.1_V2","V2","co","barcode09.1","barcode09","bin reconstruit (Flye + KofamScan)",4232189,"Flye assembly_info.txt",75
+"barcode09.2_V2","V2","co","barcode09.2","barcode09","bin reconstruit (Flye + KofamScan)",3419232,"Flye assembly_info.txt",73
+"barcode10.1_V2","V2","co","barcode10.1","barcode10","bin reconstruit (Flye + KofamScan)",4615478,"Flye assembly_info.txt",16
+"barcode10.2_V2","V2","co","barcode10.2","barcode10","bin reconstruit (Flye + KofamScan)",3794055,"Flye assembly_info.txt",16
+"barcode10.4_V2","V2","co","barcode10.4","barcode10","bin reconstruit (Flye + KofamScan)",6074123,"Flye assembly_info.txt",94.2
+"barcode11.2_V2","V2","co","barcode11.2","barcode11","bin reconstruit (Flye + KofamScan)",4511620,"Flye assembly_info.txt",56.7
+"barcode15.2_V2","V2","co","barcode15.2","barcode15","bin reconstruit (Flye + KofamScan)",6761299,"Flye assembly_info.txt",38.2
+"barcode15.3_V2","V2","co","barcode15.3","barcode15","bin reconstruit (Flye + KofamScan)",6118801,"Flye assembly_info.txt",28
+"barcode17.1_V2","V2","co","barcode17.1","barcode17","bin reconstruit (Flye + KofamScan)",3117187,"Flye assembly_info.txt",55.8
+"barcode17.3_V2","V2","co","barcode17.3","barcode17","bin reconstruit (Flye + KofamScan)",6614858,"Flye assembly_info.txt",10
+"barcode19.2_V2","V2","co","barcode19.2","barcode19","bin reconstruit (Flye + KofamScan)",6989348,"Flye assembly_info.txt",31
+"barcode20.4_V2","V2","co","barcode20.4","barcode20","bin reconstruit (Flye + KofamScan)",7061243,"Flye assembly_info.txt",12.4
+"barcode22.1_V2","V2","co","barcode22.1","barcode22","bin reconstruit (Flye + KofamScan)",6795886,"Flye assembly_info.txt",25
+"barcode22.2_V2","V2","co","barcode22.2","barcode22","bin reconstruit (Flye + KofamScan)",3793505,"Flye assembly_info.txt",25
+"barcode23.1_V2","V2","co","barcode23.1","barcode23","bin reconstruit (Flye + KofamScan)",5579482,"Flye assembly_info.txt",40.2
+"barcode24.1_V2","V2","co","barcode24.1","barcode24","bin reconstruit (Flye + KofamScan)",3419235,"Flye assembly_info.txt",79
+"barcode24.2_V2","V2","co","barcode24.2","barcode24","bin reconstruit (Flye + KofamScan)",6791928,"Flye assembly_info.txt",13
+"barcode24.3_V2","V2","co","barcode24.3","barcode24","bin reconstruit (Flye + KofamScan)",3680259,"Flye assembly_info.txt",130
+"barcode26.1_V2","V2","co","barcode26.1","barcode26","bin reconstruit (Flye + KofamScan)",3419247,"Flye assembly_info.txt",41
+"barcode26.2_V2","V2","co","barcode26.2","barcode26","bin reconstruit (Flye + KofamScan)",4900121,"Flye assembly_info.txt",57.9
+"barcode27.1_V2","V2","co","barcode27.1","barcode27","bin reconstruit (Flye + KofamScan)",3292763,"Flye assembly_info.txt",99
+"barcode27.2_V2","V2","co","barcode27.2","barcode27","bin reconstruit (Flye + KofamScan)",3419248,"Flye assembly_info.txt",33
+"barcode27.3_V2","V2","co","barcode27.3","barcode27","bin reconstruit (Flye + KofamScan)",6404711,"Flye assembly_info.txt",64
+"barcode28.2_V2","V2","co","barcode28.2","barcode28","bin reconstruit (Flye + KofamScan)",3872928,"Flye assembly_info.txt",43.5
+"barcode28.3_V2","V2","co","barcode28.3","barcode28","bin reconstruit (Flye + KofamScan)",5356428,"Flye assembly_info.txt",21
+"barcode29.1_V2","V2","co","barcode29.1","barcode29","bin reconstruit (Flye + KofamScan)",5367436,"Flye assembly_info.txt",31
+"barcode29.3_V2","V2","co","barcode29.3","barcode29","bin reconstruit (Flye + KofamScan)",3872939,"Flye assembly_info.txt",28.7
+"barcode30.1_V2","V2","co","barcode30.1","barcode30","bin reconstruit (Flye + KofamScan)",3131242,"Flye assembly_info.txt",76.3
+"barcode30.4_V2","V2","co","barcode30.4","barcode30","bin reconstruit (Flye + KofamScan)",4108369,"Flye assembly_info.txt",17
+"barcode30.6_V2","V2","co","barcode30.6","barcode30","bin reconstruit (Flye + KofamScan)",6731600,"Flye assembly_info.txt",8
+"barcode32.2_V2","V2","co","barcode32.2","barcode32","bin reconstruit (Flye + KofamScan)",3095689,"Flye assembly_info.txt",9.6
+"barcode32.3_V2","V2","co","barcode32.3","barcode32","bin reconstruit (Flye + KofamScan)",5449594,"Flye assembly_info.txt",67
+"barcode32.5_V2","V2","co","barcode32.5","barcode32","bin reconstruit (Flye + KofamScan)",3790304,"Flye assembly_info.txt",9.9
+"barcode33.3_V2","V2","co","barcode33.3","barcode33","bin reconstruit (Flye + KofamScan)",3884030,"Flye assembly_info.txt",6.1
+"barcode34.2_V2","V2","co","barcode34.2","barcode34","bin reconstruit (Flye + KofamScan)",6073168,"Flye assembly_info.txt",57.8
+"barcode34.3_V2","V2","co","barcode34.3","barcode34","bin reconstruit (Flye + KofamScan)",6678958,"Flye assembly_info.txt",8.4
+"barcode34.4_V2","V2","co","barcode34.4","barcode34","bin reconstruit (Flye + KofamScan)",3185263,"Flye assembly_info.txt",53.8
+"barcode37.2_V2","V2","co","barcode37.2","barcode37","bin reconstruit (Flye + KofamScan)",6085571,"Flye assembly_info.txt",16
+"barcode37.3_V2","V2","co","barcode37.3","barcode37","bin reconstruit (Flye + KofamScan)",6674286,"Flye assembly_info.txt",16.2
+"barcode42.1_V2","V2","co","barcode42.1","barcode42","bin reconstruit (Flye + KofamScan)",3419281,"Flye assembly_info.txt",14
+"barcode42.2_V2","V2","co","barcode42.2","barcode42","bin reconstruit (Flye + KofamScan)",2538629,"Flye assembly_info.txt",66
+"barcode43.4_V2","V2","co","barcode43.4","barcode43","bin reconstruit (Flye + KofamScan)",4734160,"Flye assembly_info.txt",40.3
+"barcode43.6_V2","V2","co","barcode43.6","barcode43","bin reconstruit (Flye + KofamScan)",3417398,"Flye assembly_info.txt",47.1
+"barcode45.2_V2","V2","co","barcode45.2","barcode45","bin reconstruit (Flye + KofamScan)",3419251,"Flye assembly_info.txt",41
+"barcode45.3_V2","V2","co","barcode45.3","barcode45","bin reconstruit (Flye + KofamScan)",4930536,"Flye assembly_info.txt",18.9
+"barcode47.1_V2","V2","co","barcode47.1","barcode47","bin reconstruit (Flye + KofamScan)",3419234,"Flye assembly_info.txt",123
+"barcode47.2_V2","V2","co","barcode47.2","barcode47","bin reconstruit (Flye + KofamScan)",3233350,"Flye assembly_info.txt",19
+"barcode49.1_V2","V2","co","barcode49.1","barcode49","bin reconstruit (Flye + KofamScan)",3419245,"Flye assembly_info.txt",42
+"barcode49.3_V2","V2","co","barcode49.3","barcode49","bin reconstruit (Flye + KofamScan)",4577527,"Flye assembly_info.txt",58
+"barcode49.5_V2","V2","co","barcode49.5","barcode49","bin reconstruit (Flye + KofamScan)",4577797,"Flye assembly_info.txt",52.7
+"barcode51.1_V2","V2","co","barcode51.1","barcode51","bin reconstruit (Flye + KofamScan)",3419250,"Flye assembly_info.txt",47
+"barcode51.2_V2","V2","co","barcode51.2","barcode51","bin reconstruit (Flye + KofamScan)",6775193,"Flye assembly_info.txt",23
+"barcode52.5_V2","V2","co","barcode52.5","barcode52","bin reconstruit (Flye + KofamScan)",3420956,"Flye assembly_info.txt",57.9
+"barcode55.2_V2","V2","co","barcode55.2","barcode55","bin reconstruit (Flye + KofamScan)",3357176,"Flye assembly_info.txt",45.1
+"barcode55.3_V2","V2","co","barcode55.3","barcode55","bin reconstruit (Flye + KofamScan)",7006540,"Flye assembly_info.txt",10.3

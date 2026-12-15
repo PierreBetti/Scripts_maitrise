@@ -1,0 +1,672 @@
+---
+title: "complete_pipeline"
+output: html_document
+date: "2026-01-28"
+---
+
+
+**1. RUN CHECKM** 
+
+All the assemblies in the fasta format were copied into this directory /home/genomics2/pierre/00_V1_assembliesFasta
+
+Checkm2 was executed on all the assemblies using the following command : 
+
+```{bash}
+conda activate checkm2 
+export CHECKM2DB="/home/SCRIPT/CheckM2_database/uniref100.KO.1.dmnd"
+checkm2 predict --threads 30 --input ~/pierre/00_V1_AssembliesFasta --output-directory ~/pierre/01_chekmAll --force -x fasta 
+```
+
+This command should generate a folder called 01_chekmAll which should contain a file names quality_report.tsv where the completeness and contamination score of all assemlies are listed. 
+
+**2. PARSE CHECKM OUTPUT ** 
+
+Use these commands with R to parse the checkm output 
+
+```{r}
+library(tidyr)
+library(dplyr)
+
+checkm_out = read.table("01_chekmAll/quality_report.tsv", sep = "\t", header = 1)
+
+df_assembly_complete = checkm_out %>%
+  filter(Completeness == 100) %>%
+  mutate(file_name = paste(Name, ".fasta", sep = ""))
+
+df_assembly_clean = df_assembly_complete %>%
+  filter(Contamination < 5) %>%
+  select(file_name)
+
+write.table(df_assembly_clean, "00_V1_AssembliesFasta/complete_and_clean_assemblies.txt", quote = FALSE, row.names = FALSE, col.names = FALSE)
+  
+df_assembly_to_clean = df_assembly_complete %>%
+  filter(Contamination > 5) %>%
+  select(file_name)
+
+write.table(df_assembly_to_clean, "00_V1_AssembliesFasta/to_clean_assemblies.txt", quote = FALSE, row.names = FALSE, col.names = FALSE)
+```
+
+Create folder called 02_assemblies_to_clean and move or copy into this folder the following files : 
+- the fasta files of the assembly to clean 
+- the corresponding fastq files 
+
+```{bash}
+mkdir ~/pierre/02_assemblies_to_clean
+cd ~/pierre/00_V1_AssembliesFasta
+xargs -a ~/pierre/00_V1_AssembliesFasta/to_clean_assemblies.txt mv -t ~/pierre/02_assemblies_to_clean
+cp ~/pierre/00_V1_RawFastq/* ~/pierre/02_assemblies_to_clean/
+```
+
+**3. MINIMAP2**
+
+Run minimap from the folder ~/pierre/02_assemblies_to_clean/ : 
+
+```{bash}
+for files in *.assembly.fasta ; do ~/minimap2/minimap2 -a $files ${files%%.*}.fastq.gz > ${files%%.*}.sam ; done 
+``` 
+
+This should generate a file ending `.sam` for each file in the folder
+
+**4. SAMTOOLS** 
+
+Use samtools to sort and index the sam files in order to generate a bam file. 
+
+```{bash}
+for files in *.sam ; do samtools view -bS $files | samtools sort -o ${files%%.*}.sorted.bam ; done 
+#for files in *.sorted.bam ; do samtools index $files ; done 
+```
+
+**5. GENERATE DEPTH FILES** 
+
+```{bash}
+for files in *.sorted.bam ; do /home/SCRIPT/jgi_summarize_bam_contig_depths --outputDepth ${files%%.*}.depth.txt $files ; done 
+```
+
+Once you have generated the depth file you should delete the sam and bam files as they can be relative large and useless moving forward. 
+
+```{bash}
+rm *.sam
+rm *.bam
+```
+
+
+**6. METABAT2** 
+
+```{bash}
+for files in *.fasta ; do ~/metabat/bin/metabat2 -i $files -o ~/pierre/03_metabat_out/${files%%.*} -a ${files%%.*}.depth.txt -t 20 ; done 
+```
+
+For each barcode file given to metabat2, you should find in the folder 03_metabat_out multiple files ending in .#.fa for each of the initial barcode. 
+This new fasta file correspond to different "bins/species/strains" from the initial assembly. 
+
+We must now run checkm2 on these new assemblies to verify if they are complete and clean. 
+
+```{bash}
+conda activate checkm2 
+export CHECKM2DB="/home/SCRIPT/CheckM2_database/uniref100.KO.1.dmnd"
+checkm2 predict --threads 30 --input ~/pierre/03_metabat_out --output-directory ~/pierre/04_chekmBins --force -x fa
+```
+
+Once again parse the ouput from checkm2 using R 
+
+```{r}
+library(tidyr)
+library(dplyr)
+library(stringr)
+
+checkm_out = read.table("04_chekmBins/quality_report.tsv", sep = "\t", header = 1)
+
+# Validate that for each initial barcode we have at least one bin which is clean and complete 
+# Load initial list 
+
+og_barcodes = read.table("00_V1_AssembliesFasta/to_clean_assemblies.txt")
+og_barcodes$V1 = gsub(".assembly.fasta", "", og_barcodes$V1)
+
+df_assembly_complete_and_clean = checkm_out %>%
+  filter(Completeness == 100) %>%
+  mutate(barcodename = str_remove(Name, "\\..*"))
+
+missing_barcodes = og_barcodes %>%
+  filter(!(V1 %in% df_assembly_complete_and_clean$barcodename))
+
+# Let's look at the output from checkm2 for these missing barcodes 
+
+missing_barcodes2 = checkm_out %>% 
+  mutate(barcodename = str_remove(Name, "\\..*")) %>%
+  filter(barcodename %in% missing_barcodes$V1) 
+
+max_contam = max(missing_barcodes2$Contamination)
+# No bin has a contamination greater than 3.83 which is good! 
+# Now let's look at the max completeness for each barcode 
+# For High-Quality Genome (Recommended): >90% to 100% completion with <5% contamination.
+
+missing_barcodes2 %>%
+  group_by(barcodename) %>%
+  summarise(max_comp = max(Completeness))
+
+# barcodename max_comp
+# barcode29	99.81			
+# barcode46	94.89			
+# barcode48	88.33			
+# barcode66	99.94			
+# barcode84	97.91			
+# barcode85	99.99	
+
+# Based on this only barcode48 does not meet the standard for High-Quality Genome. As for the rest we can keep the bins with completeness higher than 90% to replace the original assembly.
+
+
+new_barcode = checkm_out %>%
+  filter(Completeness > 90) %>%
+  mutate(barcode_name = paste(Name, ".fa", sep = "")) %>%
+  select(barcode_name)
+
+write.table(new_barcode, "03_metabat_out/cleanbins.txt", quote = FALSE, row.names = FALSE, col.names = FALSE)
+```
+
+**7. TAXONOMY**
+
+Create a new directory with all the initial barcode which were clean and complete and all the new bins. 
+
+```{bash}
+mkdir ~/pierre/05_clean_barcode
+cd ~/pierre/00_V1_AssembliesFasta/
+xargs -a ~/pierre/00_V1_AssembliesFasta/complete_and_clean_assemblies.txt cp -t ~/pierre/05_clean_barcode
+cd ~/pierre/03_metabat_out/
+xargs -a ~/pierre/03_metabat_out/cleanbins.txt cp -t ~/pierre/05_clean_barcode
+
+#Ensure that all files have the same extension (fa or fasta)
+
+for i in *.fasta; do mv $i "$(echo $i | sed s/"fasta"/"fa"/)"; done
+```
+
+Run GTDBTK 
+
+```{bash}
+conda activate gtdbtk_v2.5.2
+gtdbtk classify_wf --genome_dir /home/genomics2/pierre/05_clean_barcode --out_dir /home/genomics2/pierre/06_taxonomy -x fa --cpus 40
+```
+
+Parse output using R 
+
+```{r}
+library(tidyr)
+library(dplyr)
+library(stringr)
+
+df_taxa_raw = read.table("06_taxonomy/gtdbtk.bac120.summary.tsv", sep = "\t", header = 1)
+
+df_taxa = df_taxa_raw %>%
+  select(user_genome, classification) %>%
+  separate(classification, into = c("Domain", "Phylum", "Class", "Order", "Family", "Genys", "Sepecies"), sep = ";")
+
+write.table(df_taxa, "06_taxonomy/taxonomy_parsed.tsv", quote = FALSE, row.names = FALSE)
+```
+
+**8. ANNOTATION**
+
+Transfer the fasta into amino acids. run these commands from the folder 05_clean barcode
+
+```{bash}
+mkdir ~/pierre/07_aminoacids 
+
+for i in *.fa ; do  perl -lne 'if(/^>(\S+)/){ print ">$ARGV $1"} else{ print }' $i > $i.fna ; done
+
+for i in *.fna ; do sed -i 's/ /_/g' $i ; done 
+
+for i in *.fna ; do prodigal -i $i -o output.txt -a $i.faa ; done
+
+for i in *.faa; do sed -i 's/\s.*$//' $i; done 
+mv *.faa ~/pierre/07_aminoacids 
+```
+
+
+Run kofamscan from directory ~/pierre/07_aminoacids (check is the profiles and ko_list are taken from the proper path and folder)
+
+```{bash}
+mkdir ~/pierre/08_kofam_out
+cd ~/pierre/07_aminoacids
+conda activate kofamscan
+for i in *.faa; do exec_annotation -p /home/SCRIPT/kofamscan/profiles -k /home/SCRIPT/kofamscan/ko_list \
+--cpu 40 -f detail-tsv --tmp-dir kofamscan-tmp -o ~/pierre/08_kofam_out/$i.tsv $i; done
+```
+
+Resulting file will have the .tsv extension and can easily be parsed using R.
+
+R script to parse output : 
+
+```{r}
+library(tidyr)
+library(dplyr)
+library(readxl)
+library(stringr)
+
+# SAMPLE METADATA - TAXONOMY, CONTAMINATION, GENOME SIZE, ETC. (optional, only as informative step, not required for the rest of the code)
+
+# sample_meta = read_excel("path/to/.xlsx")
+
+# sample_meta_parsed = sample_meta %>%
+  # mutate(Name = gsub("bins_filt1kbp_P3-|contigs.fasta.", "", Name)) %>%
+  # select(Name, Total_Coding_Sequences, Domain, Phylum, Class, Order, Family, Genome_Size, Contamination, Completeness)
+
+# IMPORT ANNOTATION 
+
+list_all <- list.files("~/pierre/08_kofam_out",
+                       full.names = TRUE)
+
+list_df <- vector("list", length(list_all))
+
+for (i in seq_along(list_all)) {
+  
+  df_00raw <- read.table(list_all[i],
+                         sep = "\t",
+                         header = FALSE,
+                         stringsAsFactors = FALSE,
+                         quote = "")
+  
+  colnames(df_00raw) <- c("Significance",
+                          "Gene_name",
+                          "KO",
+                          "threshold",
+                          "score",
+                          "E_value",
+                          "KO_definition")
+  
+  # Ensure score is numeric
+  df_00raw$score <- as.numeric(df_00raw$score)
+  
+  df_01parsed <- df_00raw %>%
+    
+    # Split SampleID and Node from Gene_name
+    separate(Gene_name,
+             into = c("SampleID", "Node"),
+             sep = ".fa_",
+             remove = FALSE) %>%
+    
+    filter(Significance == "*") %>%
+    
+    group_by(Gene_name) %>%
+    arrange(desc(score), .by_group = TRUE) %>%   # keep BEST score
+    slice_head(n = 1) %>%
+    ungroup() %>%
+    
+    select(SampleID, Node, Gene_name, KO, KO_definition)
+  
+  df_01parsed$Count_annotated_contigs <- nrow(df_01parsed)
+  
+  list_df[[i]] <- df_01parsed
+}
+
+df_all_annotation = do.call("rbind", list_df)
+# Validating that the sum of hits is equal to tge count of annotated contigs 
+df_annotated_contigs <- df_all_annotation %>%
+  group_by(SampleID) %>%
+  summarise(Total_annotated_contigs = n())
+
+# IMPORT PATHWAYS 
+
+kegg_mapping = read.csv("~/pierre/kegg_ko_path.csv")
+
+kegg_mapping_filt = kegg_mapping %>%
+  filter(Prokaryotic == "Yes") %>%
+  separate(Definition, into = c("accronyme", "KO_definition"), sep = ";") %>%
+  select(-c("accronyme", "Prokaryotic", "KO_definition"))
+
+# Combine with pathways 
+df_all01 = merge(df_all_annotation, kegg_mapping_filt, by = c("KO"), all.x = TRUE)
+df_all01$Module = str_trim(df_all01$Module)
+
+write.table(df_all01, "00_KOFAMSCAN_OUTPUT_PARSED.tsv", row.names = FALSE, sep = "\t")
+
+# Check if any missing annotation  
+ko_nopath <- df_all01 %>%
+  filter(is.na(Module)) %>%
+  select(KO, KO_definition) %>%
+  distinct()
+
+write.table(ko_nopath, "~/pierre/KO_nopathways.tsv", row.names = FALSE, quote = FALSE, sep = "\t")
+```
+
+
+##########################################################
+
+#### let's do the same thing with the V2 assemblies #####
+
+##########################################################
+
+
+**1. RUN CHECKM** 
+
+All the assemblies in the fasta format were copied into this directory /home/genomics2/pierre/00_V1_assembliesFasta
+
+Checkm2 was executed on all the assemblies using the following command : 
+
+```{bash}
+conda activate checkm2 
+export CHECKM2DB="/home/SCRIPT/CheckM2_database/uniref100.KO.1.dmnd"
+checkm2 predict --threads 30 --input ~/pierre/00_V2_AssembliesFasta --output-directory ~/pierre/10_chekmAll --force -x fasta 
+```
+
+This command should generate a folder called 10_chekmAll which should contain a file names quality_report.tsv where the completeness and contamination score of all assemlies are listed. 
+
+**2. PARSE CHECKM OUTPUT ** 
+
+Use these commands with R to parse the checkm output 
+
+```{r}
+library(tidyr)
+library(dplyr)
+
+checkm_out = read.table("10_chekmAll/quality_report.tsv", sep = "\t", header = 1)
+
+df_assembly_complete = checkm_out %>%
+  filter(Completeness == 100) %>%
+  mutate(file_name = paste(Name, ".fasta", sep = ""))
+
+df_assembly_clean = df_assembly_complete %>%
+  filter(Contamination < 5) %>%
+  select(file_name)
+
+write.table(df_assembly_clean, "00_V2_AssembliesFasta/complete_and_clean_assemblies.txt", quote = FALSE, row.names = FALSE, col.names = FALSE)
+  
+df_assembly_to_clean = df_assembly_complete %>%
+  filter(Contamination > 5) %>%
+  select(file_name)
+
+write.table(df_assembly_to_clean, "00_V2_AssembliesFasta/to_clean_assemblies.txt", quote = FALSE, row.names = FALSE, col.names = FALSE)
+```
+
+Create folder called 20_assemblies_to_clean and move or copy into this folder the following files : 
+- the fasta files of the assembly to clean 
+- the corresponding fastq files 
+
+```{bash}
+mkdir ~/pierre/20_assemblies_to_clean
+cd ~/pierre/00_V2_AssembliesFasta
+xargs -a ~/pierre/00_V2_AssembliesFasta/to_clean_assemblies.txt mv -t ~/pierre/20_assemblies_to_clean
+cp ~/pierre/00_V2_RawFastq/* ~/pierre/20_assemblies_to_clean/
+```
+
+**3. MINIMAP2**
+
+Run minimap from the folder ~/pierre/20_assemblies_to_clean/ : 
+
+I messed up when copy pasting the assembly.fasta files for the v2 assemblies, so they are named barcode#.fasta but it's still the assembly.fasta that was pasted which i why i change the code here for "for files in *.fasta ; ... 
+
+```{bash}
+for files in *.fasta ; do ~/minimap2/minimap2 -a $files ${files%%.*}.fastq.gz > ${files%%.*}.sam ; done 
+``` 
+
+This should generate a file ending `.sam` for each file in the folder
+
+**4. SAMTOOLS** 
+
+Use samtools to sort and index the sam files in order to generate a bam file. 
+
+```{bash}
+for files in *.sam ; do samtools view -bS $files | samtools sort -o ${files%%.*}.sorted.bam ; done 
+#for files in *.sorted.bam ; do samtools index $files ; done 
+```
+
+**5. GENERATE DEPTH FILES** 
+
+```{bash}
+for files in *.sorted.bam ; do /home/SCRIPT/jgi_summarize_bam_contig_depths --outputDepth ${files%%.*}.depth.txt $files ; done 
+```
+
+Once you have generated the depth file you should delete the sam and bam files as they can be relative large and useless moving forward. 
+
+```{bash}
+rm *.sam
+rm *.bam
+```
+
+
+**6. METABAT2** 
+
+```{bash}
+mkdir ~/pierre/30_metabat_out
+for files in *.fasta ; do ~/metabat/bin/metabat2 -i $files -o ~/pierre/30_metabat_out/${files%%.*} -a ${files%%.*}.depth.txt -t 20 ; done 
+```
+
+For each barcode file given to metabat2, you should find in the folder 03_metabat_out multiple files ending in .#.fa for each of the initial barcode. 
+This new fasta file correspond to different "bins/species/strains" from the initial assembly. 
+
+We must now run checkm2 on these new assemblies to verify if they are complete and clean. 
+
+```{bash}
+mkdir ~/pierre/40_checkmBins
+conda activate checkm2 
+export CHECKM2DB="/home/SCRIPT/CheckM2_database/uniref100.KO.1.dmnd"
+checkm2 predict --threads 30 --input ~/pierre/30_metabat_out --output-directory ~/pierre/40_chekmBins --force -x fa
+```
+
+Once again parse the ouput from checkm2 using R 
+
+```{r}
+library(tidyr)
+library(dplyr)
+library(stringr)
+
+checkm_out = read.table("40_chekmBins/quality_report.tsv", sep = "\t", header = 1)
+
+# Validate that for each initial barcode we have at least one bin which is clean and complete 
+# Load initial list 
+
+og_barcodes = read.table("00_V2_AssembliesFasta/to_clean_assemblies.txt")
+og_barcodes$V1 = gsub(".fasta", "", og_barcodes$V1)
+
+df_assembly_complete_and_clean = checkm_out %>%
+  filter(Completeness == 100) %>%
+  mutate(barcodename = str_remove(Name, "\\..*"))
+
+missing_barcodes = og_barcodes %>%
+  filter(!(V1 %in% df_assembly_complete_and_clean$barcodename))
+
+# Let's look at the output from checkm2 for these missing barcodes 
+
+missing_barcodes2 = checkm_out %>% 
+  mutate(barcodename = str_remove(Name, "\\..*")) %>%
+  filter(barcodename %in% missing_barcodes$V1) 
+
+max_contam = max(missing_barcodes2$Contamination)
+# No bin has a contamination greater than 4.48 which is good! 
+# Now let's look at the max completeness for each barcode 
+# For High-Quality Genome (Recommended): >90% to 100% completion with <5% contamination.
+
+missing_barcodes2 %>%
+  group_by(barcodename) %>%
+  summarise(max_comp = max(Completeness))
+
+# barcodename max_comp
+# barcode# xx.xx
+
+# Based on this only barcode46 does not meet the standard for High-Quality Genome. As for the rest we can keep the bins with completeness higher than 90% to replace the original assembly.
+
+
+new_barcode = checkm_out %>%
+  filter(Completeness > 90) %>%
+  mutate(barcode_name = paste(Name, ".fa", sep = "")) %>%
+  select(barcode_name)
+
+write.table(new_barcode, "30_metabat_out/cleanbins.txt", quote = FALSE, row.names = FALSE, col.names = FALSE)
+```
+
+**7. TAXONOMY**
+
+Create a new directory with all the initial barcode which were clean and complete and all the new bins. 
+
+```{bash}
+mkdir ~/pierre/50_clean_barcode
+cd ~/pierre/00_V2_AssembliesFasta/
+xargs -a ~/pierre/00_V2_AssembliesFasta/complete_and_clean_assemblies.txt cp -t ~/pierre/50_clean_barcode
+cd ~/pierre/30_metabat_out/
+xargs -a ~/pierre/30_metabat_out/cleanbins.txt cp -t ~/pierre/50_clean_barcode
+
+#Ensure that all files have the same extension (fa or fasta)
+
+for i in *.fasta; do mv $i "$(echo $i | sed s/"fasta"/"fa"/)"; done
+```
+
+Run GTDBTK 
+
+```{bash}
+mkdir ~/pierre/60_taxonomy
+conda activate gtdbtk_v2.5.2
+gtdbtk classify_wf --genome_dir /home/genomics2/pierre/50_clean_barcode --out_dir /home/genomics2/pierre/60_taxonomy -x fa --cpus 40
+```
+
+Parse output using R 
+
+```{r}
+library(tidyr)
+library(dplyr)
+library(stringr)
+
+df_taxa_raw = read.table("60_taxonomy/gtdbtk.bac120.summary.tsv", sep = "\t", header = 1)
+
+df_taxa = df_taxa_raw %>%
+  select(user_genome, classification) %>%
+  separate(classification, into = c("Domain", "Phylum", "Class", "Order", "Family", "Genys", "Sepecies"), sep = ";")
+
+write.table(df_taxa, "60_taxonomy/taxonomy_parsed.tsv", quote = FALSE, row.names = FALSE)
+```
+
+**8. ANNOTATION**
+
+Transfer the fasta into amino acids. run these commands from the folder 50_clean_barcode
+
+```{bash}
+mkdir ~/pierre/70_aminoacids 
+
+for i in *.fa ; do  perl -lne 'if(/^>(\S+)/){ print ">$ARGV $1"} else{ print }' $i > $i.fna ; done
+
+for i in *.fna ; do sed -i 's/ /_/g' $i ; done 
+
+for i in *.fna ; do prodigal -i $i -o output.txt -a $i.faa ; done
+
+for i in *.faa; do sed -i 's/\s.*$//' $i; done 
+mv *.faa ~/pierre/70_aminoacids 
+```
+
+
+Run kofamscan from directory ~/pierre/70_aminoacids (check is the profiles and ko_list are taken from the proper path and folder)
+
+```{bash}
+mkdir ~/pierre/80_kofam_out
+cd ~/pierre/70_aminoacids
+conda activate kofamscan
+for i in *.faa; do exec_annotation -p /home/SCRIPT/kofamscan/profiles -k /home/SCRIPT/kofamscan/ko_list \
+--cpu 40 -f detail-tsv --tmp-dir kofamscan-tmp -o ~/pierre/80_kofam_out/$i.tsv $i; done
+```
+
+Resulting file will have the .tsv extension and can easily be parsed using R.
+
+R script to parse output : 
+
+```{r}
+library(tidyr)
+library(dplyr)
+library(readxl)
+library(stringr)
+
+# SAMPLE METADATA - TAXONOMY, CONTAMINATION, GENOME SIZE, ETC. (optional, only as informative step, not required for the rest of the code)
+
+# sample_meta = read_excel("path/to/.xlsx")
+
+# sample_meta_parsed = sample_meta %>%
+  # mutate(Name = gsub("bins_filt1kbp_P3-|contigs.fasta.", "", Name)) %>%
+  # select(Name, Total_Coding_Sequences, Domain, Phylum, Class, Order, Family, Genome_Size, Contamination, Completeness)
+
+# IMPORT ANNOTATION 
+
+list_all <- list.files("~/pierre/80_kofam_out",
+                       full.names = TRUE)
+
+list_df <- vector("list", length(list_all))
+
+for (i in seq_along(list_all)) {
+  
+  df_00raw <- read.table(list_all[i],
+                         sep = "\t",
+                         header = FALSE,
+                         stringsAsFactors = FALSE,
+                         quote = "")
+  
+  colnames(df_00raw) <- c("Significance",
+                          "Gene_name",
+                          "KO",
+                          "threshold",
+                          "score",
+                          "E_value",
+                          "KO_definition")
+  
+  # Ensure score is numeric
+  df_00raw$score <- as.numeric(df_00raw$score)
+  
+  df_01parsed <- df_00raw %>%
+    
+    # Split SampleID and Node from Gene_name
+    separate(Gene_name,
+             into = c("SampleID", "Node"),
+             sep = ".fa_",
+             remove = FALSE) %>%
+    
+    filter(Significance == "*") %>%
+    
+    group_by(Gene_name) %>%
+    arrange(desc(score), .by_group = TRUE) %>%   # keep BEST score
+    slice_head(n = 1) %>%
+    ungroup() %>%
+    
+    select(SampleID, Node, Gene_name, KO, KO_definition)
+  
+  df_01parsed$Count_annotated_contigs <- nrow(df_01parsed)
+  
+  list_df[[i]] <- df_01parsed
+}
+
+df_all_annotation = do.call("rbind", list_df)
+# Validating that the sum of hits is equal to tge count of annotated contigs 
+df_annotated_contigs <- df_all_annotation %>%
+  group_by(SampleID) %>%
+  summarise(Total_annotated_contigs = n())
+
+# IMPORT PATHWAYS 
+
+kegg_mapping = read.csv("~/pierre/kegg_ko_path.csv")
+
+kegg_mapping_filt = kegg_mapping %>%
+  filter(Prokaryotic == "Yes") %>%
+  separate(Definition, into = c("accronyme", "KO_definition"), sep = ";") %>%
+  select(-c("accronyme", "Prokaryotic", "KO_definition"))
+
+# Combine with pathways 
+df_all01 = merge(df_all_annotation, kegg_mapping_filt, by = c("KO"), all.x = TRUE)
+df_all01$Module = str_trim(df_all01$Module)
+
+write.table(df_all01, "V2_KOFAMSCAN_OUTPUT_PARSED.tsv", row.names = FALSE, sep = "\t")
+
+# Check if any missing annotation  
+ko_nopath <- df_all01 %>%
+  filter(is.na(Module)) %>%
+  select(KO, KO_definition) %>%
+  distinct()
+
+write.table(ko_nopath, "~/pierre/V2_KO_nopathways.tsv", row.names = FALSE, quote = FALSE, sep = "\t")
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
